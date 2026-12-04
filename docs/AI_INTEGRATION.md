@@ -1,5 +1,12 @@
 # Eco Conscious AI Module Integration Guide
 
+> **Update (version 2):** the chat assistant now lives in `backend/app/ai/assistant.py` and can use
+> Gemini, OpenRouter, NVIDIA NIM, OmniRoute or Ollama (`backend/app/ai/providers.py`, configured in
+> `backend/.env`). Its project knowledge is in `backend/app/ai/knowledge/eco_conscious.md` – edit that file
+> to teach it new facts. The structured `explain_issue()` helpers below are still used by the Air Quality
+> page's "AI explanation" (Gemini).
+
+
 ## 1. Purpose
 
 The `backend/app/ai/` module provides the Eco Conscious environmental AI assistant.

@@ -18,7 +18,7 @@ export function HeatRiskLevelCard({ report }: { report: HeatRiskReport }) {
       icon={ShieldCheck}
       iconClassName="text-leaf"
       title="Heat Risk Level"
-      subtitle="Prototype rating based on mock environmental factors and UHI"
+      subtitle="Based on the predicted heat island and today's feels-like temperature"
     >
       <div className="rounded-xl bg-risk-soft p-4">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">

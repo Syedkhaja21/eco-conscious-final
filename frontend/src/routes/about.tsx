@@ -13,6 +13,7 @@ import {
 
 import heroImage from "@/assets/images/home/hero.jpg";
 import { TOPICS } from "@/data/topics";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -44,12 +45,12 @@ const PILLARS = [
   {
     icon: Database,
     title: "Measure",
-    text: "Live tools such as the Air Quality checker and the Heat Risk explorer turn data into something you can read.",
+    text: "The Eco Report turns live air, weather and soil data for any pincode or GPS location into one clear Eco Score.",
   },
   {
     icon: HeartHandshake,
     title: "Act",
-    text: "Practical steps for individuals, communities and governments, plus a community space to share what works.",
+    text: "Practical steps, an AI assistant that answers questions, and a community space to share what works.",
   },
 ];
 
@@ -58,8 +59,13 @@ const STACK = [
   "Tailwind CSS",
   "FastAPI (Python)",
   "SQLite / SQLAlchemy",
-  "Google Gemini AI",
-  "Open-Meteo Air Quality API",
+  "scikit-learn ML model",
+  "Open-Meteo air & weather",
+  "ISRIC SoilGrids",
+  "India Post pincode data",
+  "Leaflet + OpenStreetMap",
+  "WebGL globe (cobe)",
+  "Gemini · OpenRouter · NVIDIA · OmniRoute · Ollama",
 ];
 
 function initials(name: string) {
@@ -76,19 +82,7 @@ function AboutPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
-      <header className="border-b border-border bg-card">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-          <Link to="/" className="flex items-center gap-2 text-sm font-semibold text-primary">
-            <ArrowLeft size={17} />
-            Back to Home
-          </Link>
-
-          <span className="flex items-center gap-2 font-display text-xl font-extrabold text-primary">
-            <Leaf size={20} />
-            Eco Conscious
-          </span>
-        </div>
-      </header>
+      <SiteHeader active="/about" />
 
       <main>
         {/* Hero */}

@@ -10,6 +10,11 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles/global.css?url";
+import { AssistantWidget } from "../components/assistant/AssistantWidget";
+import { CommandPalette } from "../components/CommandPalette";
+import { AuthProvider } from "../lib/auth";
+import { AlertsProvider } from "../lib/alerts";
+import { THEME_SCRIPT } from "../lib/theme";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -82,7 +87,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "description",
         content: "Real environmental data, stories, and practical ways to create positive change.",
       },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Aammat Ul Fatima, Syed Khaja Moinuddin, Nizamuddin" },
+      { name: "theme-color", content: "#065f46" },
       { property: "og:title", content: "Eco Conscious | People. Planet. Positive Change." },
       {
         property: "og:description",
@@ -104,6 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   }),
   shellComponent: RootShell,
@@ -114,8 +121,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* applies dark mode before the first paint (no white flash) */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
@@ -131,8 +140,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <AuthProvider>
+        <AlertsProvider>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+          <AssistantWidget />
+          <CommandPalette />
+        </AlertsProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

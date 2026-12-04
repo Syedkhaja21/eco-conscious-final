@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { ArrowLeft, User, Users, Landmark } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, Landmark, Loader2, User, Users } from "lucide-react";
 
 import { Navbar } from "@/components/topics/heat-risk/Navbar";
 import { Hero } from "@/components/topics/heat-risk/Hero";
@@ -14,19 +14,20 @@ import { CityComparisonCard } from "@/components/topics/heat-risk/CityComparison
 import { ActionCard } from "@/components/topics/heat-risk/ActionCard";
 import { CommunityVoicesCard } from "@/components/topics/heat-risk/CommunityVoicesCard";
 import { Footer } from "@/components/topics/heat-risk/Footer";
+import { WhatIfSimulator } from "@/components/heat/WhatIfSimulator";
+import type { PlaceSelection } from "@/components/location/LocationSearch";
 
-import { ACTION_GROUPS, buildMockReport } from "@/data/heatRisk";
+import { ACTION_GROUPS, toHeatRiskReport } from "@/data/heatRisk";
+import { getReport, recallPlace, rememberPlace, type EcoReport, type ReportQuery } from "@/lib/api";
 
 export const Route = createFileRoute("/heat-risk")({
   head: () => ({
     meta: [
-      {
-        title: "Eco Conscious Heat Risk",
-      },
+      { title: "Heat Risk | Eco Conscious" },
       {
         name: "description",
         content:
-          "Explore urban heat conditions, heat island estimates, contributing factors and actions for people, communities and governments.",
+          "Live heat stress, predicted urban heat island (ML), contributing factors and actions for people, communities and governments.",
       },
     ],
   }),
@@ -40,15 +41,49 @@ const ACTION_META = [
 ];
 
 function HeatRiskPage() {
-  const [location, setLocation] = useState({
-    country: "India",
-    city: "Bengaluru",
-  });
+  const [query, setQuery] = useState<ReportQuery | null>(null);
+  const [report, setReport] = useState<EcoReport | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const report = useMemo(
-    () => buildMockReport(location.country, location.city),
-    [location.country, location.city],
-  );
+  // Start with the last place the user looked at, or Delhi.
+  useEffect(() => {
+    const last = recallPlace();
+    setQuery(last ? { lat: last.latitude, lon: last.longitude } : { q: "Delhi" });
+  }, []);
+
+  useEffect(() => {
+    if (!query) return;
+    let cancelled = false;
+    setLoading(true);
+    setError("");
+    getReport(query)
+      .then((r) => {
+        if (cancelled) return;
+        setReport(r);
+        rememberPlace({
+          latitude: r.location.latitude,
+          longitude: r.location.longitude,
+          label: r.location.label,
+        });
+      })
+      .catch((e: Error) => !cancelled && setError(e.message))
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [query]);
+
+  const heat = useMemo(() => (report ? toHeatRiskReport(report) : null), [report]);
+
+  const onSelect = (sel: PlaceSelection) =>
+    setQuery(
+      sel.q
+        ? { q: sel.q }
+        : sel.lat !== undefined && sel.lon !== undefined
+          ? { lat: sel.lat, lon: sel.lon }
+          : null,
+    );
 
   return (
     <div className="min-h-screen bg-background">
@@ -69,34 +104,55 @@ function HeatRiskPage() {
 
       <main>
         <Hero />
-
-        <LocationSelector
-          country={location.country}
-          city={location.city}
-          onAnalyze={(country, city) => {
-            setLocation({ country, city });
-          }}
-        />
+        <LocationSelector onSelect={onSelect} />
 
         <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-8 md:px-8">
-          <p className="text-sm text-muted-foreground">
-            Showing prototype analysis for{" "}
-            <span className="font-semibold text-foreground">
-              {report.city}, {report.country}
-            </span>
-          </p>
+          {loading && (
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Loader2 className="size-4 animate-spin" /> Loading live heat data…
+            </p>
+          )}
+          {error && !loading && (
+            <p className="rounded-xl bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-900 dark:text-amber-200">
+              {error} The Heat Risk dashboard needs the backend for live weather and the ML model.
+            </p>
+          )}
 
-          <div className="grid gap-5 lg:grid-cols-3">
-            <CurrentConditionsCard data={report.conditions} />
-            <UhiGaugeCard uhi={report.uhiDeltaC} />
-            <HeatRiskLevelCard report={report} />
-          </div>
+          {report && heat && !loading && (
+            <>
+              <p className="text-sm text-muted-foreground">
+                Showing live analysis for{" "}
+                <span className="font-semibold text-foreground">{report.location.label}</span> ·{" "}
+                <a
+                  className="font-semibold text-primary"
+                  href={`/report?lat=${report.location.latitude}&lon=${report.location.longitude}`}
+                >
+                  Full Eco Report →
+                </a>
+              </p>
 
-          <div className="grid gap-5 lg:grid-cols-3">
-            <TemperatureComparisonCard data={report.hourly} />
-            <KeyFactorsCard factors={report.keyFactors} />
-            <CityComparisonCard cities={report.comparison} />
-          </div>
+              <div className="grid gap-5 lg:grid-cols-3">
+                <CurrentConditionsCard data={heat.conditions} />
+                <UhiGaugeCard uhi={heat.uhiDeltaC} />
+                <HeatRiskLevelCard report={heat} />
+              </div>
+
+              <div className="grid gap-5 lg:grid-cols-3">
+                <TemperatureComparisonCard data={heat.hourly} />
+                <KeyFactorsCard factors={heat.keyFactors} />
+                <CityComparisonCard cities={heat.comparison} />
+              </div>
+
+              {report.heat.ok && (
+                <WhatIfSimulator
+                  latitude={report.location.latitude}
+                  longitude={report.location.longitude}
+                  baseline={report.heat.data}
+                  placeLabel={report.location.label}
+                />
+              )}
+            </>
+          )}
 
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {ACTION_GROUPS.map((group, i) => (
@@ -107,7 +163,6 @@ function HeatRiskPage() {
                 tone={ACTION_META[i]!.tone}
               />
             ))}
-
             <CommunityVoicesCard />
           </div>
         </div>

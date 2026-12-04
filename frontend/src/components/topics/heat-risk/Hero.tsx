@@ -25,8 +25,8 @@ export function Hero() {
             build cooler, safer, and more resilient communities.
           </p>
           <p className="mt-4 text-xs text-hero-ink/70">
-            Prototype experience — all figures shown are mock, model-based estimates, not official
-            heat alerts.
+            Live weather from Open-Meteo and heat-island predictions from our ML model – a learning
+            project, not official heat alerts.
           </p>
         </div>
 

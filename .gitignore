@@ -18,11 +18,12 @@ __pycache__/
 
 # Local database (backend/eco_conscious.db is created / seeded locally)
 *.db
+# ...but the bundled India Post pincode database is part of the project
+!backend/data/pincodes.db
+.pytest_cache/
 
 # OS / editor
 .DS_Store
 Thumbs.db
 .vscode/
 .tanstack/
-
-!backend/eco_conscious.db

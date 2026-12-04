@@ -27,12 +27,12 @@ import {
 
 /** Shared colour palette for the soil page (earthy browns + leaf green). */
 const C = {
-  page: "bg-[#f7f2e9]",
-  ink: "text-[#3a2a1c]",
-  soft: "text-[#7a6a58]",
-  card: "rounded-2xl border border-[#e6dccb] bg-white shadow-sm",
-  chip: "bg-[#efe5d4] text-[#6b4a2b]",
-  green: "text-[#4d7a45]",
+  page: "bg-[#f7f2e9] dark:bg-[#17140e]",
+  ink: "text-[#3a2a1c] dark:text-[#e0cbba]",
+  soft: "text-[#7a6a58] dark:text-[#cbb9a6]",
+  card: "rounded-2xl border border-[#e6dccb] dark:border-[#3c3427] bg-white dark:bg-card shadow-sm",
+  chip: "bg-[#efe5d4] dark:bg-[#1f180c] text-[#6b4a2b] dark:text-[#e3bc9a]",
+  green: "text-[#4d7a45] dark:text-[#a5c89e]",
 };
 
 export function SoilHealthPage() {
@@ -80,7 +80,11 @@ export function SoilHealthPage() {
 
         <CommunityActions />
 
-        <p className={`border-t border-[#e6dccb] pt-6 text-center text-xs ${C.soft}`}>{SOURCES}</p>
+        <p
+          className={`border-t border-[#e6dccb] dark:border-[#3c3427] pt-6 text-center text-xs ${C.soft}`}
+        >
+          {SOURCES}
+        </p>
       </main>
 
       <Footer />
@@ -96,7 +100,7 @@ function Header() {
       <Link
         to="/"
         aria-label="Back to Eco Conscious"
-        className="absolute left-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 shadow-sm transition hover:bg-white"
+        className="absolute left-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 shadow-sm transition hover:bg-white dark:bg-card/80 dark:hover:bg-card"
       >
         <ArrowLeft size={19} />
       </Link>
@@ -149,9 +153,9 @@ function Stats() {
       {STATS.map((stat) => (
         <div
           key={stat.value}
-          className="border-b border-[#efe6d8] p-6 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
+          className="border-b border-[#efe6d8] dark:border-[#3b3429] p-6 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
         >
-          <strong className="block font-display text-3xl font-extrabold text-[#6b4a2b]">
+          <strong className="block font-display text-3xl font-extrabold text-[#6b4a2b] dark:text-[#e3bc9a]">
             {stat.value}
           </strong>
           <p className={`mt-2 text-xs leading-5 ${C.soft}`}>{stat.text}</p>
@@ -172,9 +176,9 @@ function Section({
 }) {
   return (
     <section>
-      <div className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#8a6a48]">
+      <div className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#8a6a48] dark:text-[#d7b490]">
         <span>{eyebrow}</span>
-        <span className="h-px w-8 bg-[#c9b394]" />
+        <span className="h-px w-8 bg-[#c9b394] dark:bg-[#412f13]" />
       </div>
       <h2 className="mt-3 mb-6 font-display text-3xl font-extrabold tracking-tight">{title}</h2>
       {children}
@@ -188,7 +192,9 @@ function IconCard({ item, tone = "good" }: { item: IconItem; tone?: "good" | "wa
     <article className={`${C.card} p-5`}>
       <span
         className={`flex h-10 w-10 items-center justify-center rounded-xl ${
-          tone === "warn" ? "bg-[#f6e3d6] text-[#a4532b]" : "bg-[#e5eedf] text-[#4d7a45]"
+          tone === "warn"
+            ? "bg-[#f6e3d6] dark:bg-[#23160c] text-[#a4532b] dark:text-[#e4af98]"
+            : "bg-[#e5eedf] dark:bg-[#141a0f] text-[#4d7a45] dark:text-[#a5c89e]"
         }`}
       >
         <Icon size={20} />
@@ -211,20 +217,20 @@ function SoilCheck() {
     score >= 5
       ? {
           label: "Healthy soil",
-          tone: "bg-[#e5eedf] text-[#3f6a38]",
+          tone: "bg-[#e5eedf] dark:bg-[#141a0f] text-[#3f6a38] dark:text-[#a9cda2]",
           icon: CheckCircle2,
           text: "Your soil shows most signs of good health. Keep it covered and keep adding organic matter.",
         }
       : score >= 3
         ? {
             label: "Fair, room to improve",
-            tone: "bg-[#fbf0d9] text-[#8a6417]",
+            tone: "bg-[#fbf0d9] dark:bg-[#1c1403] text-[#8a6417] dark:text-[#d5b98a]",
             icon: Sprout,
             text: "Try adding compost, mulching bare ground and avoiding walking or driving on wet soil.",
           }
         : {
             label: "Needs care",
-            tone: "bg-[#f6e3d6] text-[#a4532b]",
+            tone: "bg-[#f6e3d6] dark:bg-[#23160c] text-[#a4532b] dark:text-[#e4af98]",
             icon: CircleAlert,
             text: "Start with compost and ground cover, reduce chemicals, and consider a soil test for nutrients and pH.",
           };
@@ -232,7 +238,9 @@ function SoilCheck() {
 
   return (
     <section className={`${C.card} p-6`}>
-      <p className="text-xs font-bold tracking-[0.2em] text-[#8a6a48]">TRY IT</p>
+      <p className="text-xs font-bold tracking-[0.2em] text-[#8a6a48] dark:text-[#d7b490]">
+        TRY IT
+      </p>
       <h2 className="mt-2 font-display text-2xl font-extrabold">Quick Soil Health Check</h2>
       <p className={`mt-2 text-sm ${C.soft}`}>
         Go outside, dig a small hole in a garden or park, and answer these questions.
@@ -240,7 +248,7 @@ function SoilCheck() {
 
       <ol className="mt-5 space-y-3">
         {CHECK_QUESTIONS.map((q, i) => (
-          <li key={q} className="rounded-xl bg-[#faf6ef] p-3">
+          <li key={q} className="rounded-xl bg-[#faf6ef] dark:bg-[#15120e] p-3">
             <p className="text-sm font-medium">
               {i + 1}. {q}
             </p>
@@ -255,7 +263,7 @@ function SoilCheck() {
                   className={`rounded-full border px-4 py-1 text-xs font-semibold transition ${
                     answers[i] === value
                       ? "border-[#4d7a45] bg-[#4d7a45] text-white"
-                      : "border-[#e0d5c3] bg-white hover:border-[#4d7a45]"
+                      : "border-[#e0d5c3] dark:border-[#3d3425] bg-white dark:bg-card hover:border-[#4d7a45]"
                   }`}
                 >
                   {value ? "Yes" : "No"}
@@ -286,7 +294,7 @@ function SoilCheck() {
           <button
             type="button"
             onClick={() => setAnswers(CHECK_QUESTIONS.map(() => null))}
-            className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold ${C.soft} hover:text-[#3a2a1c]`}
+            className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold ${C.soft} hover:text-[#3a2a1c] dark:hover:text-[#e0cbba]`}
           >
             <RotateCcw size={13} /> Start again
           </button>
@@ -304,7 +312,9 @@ function Solutions() {
 
   return (
     <section className={`${C.card} p-6`}>
-      <p className="text-xs font-bold tracking-[0.2em] text-[#8a6a48]">SOLUTIONS</p>
+      <p className="text-xs font-bold tracking-[0.2em] text-[#8a6a48] dark:text-[#d7b490]">
+        SOLUTIONS
+      </p>
       <h2 className="mt-2 font-display text-2xl font-extrabold">How we can restore soil</h2>
 
       <div className="mt-5 flex flex-wrap gap-2" role="tablist">
@@ -327,7 +337,10 @@ function Solutions() {
       <ul className="mt-5 space-y-3">
         {group.items.map((item) => (
           <li key={item} className="flex gap-3 text-sm leading-6">
-            <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#4d7a45]" />
+            <CheckCircle2
+              size={18}
+              className="mt-0.5 shrink-0 text-[#4d7a45] dark:text-[#a5c89e]"
+            />
             <span>{item}</span>
           </li>
         ))}
@@ -419,9 +432,9 @@ function CommunityActions() {
 
   return (
     <section>
-      <div className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#8a6a48]">
+      <div className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#8a6a48] dark:text-[#d7b490]">
         <span>COMMUNITY</span>
-        <span className="h-px w-8 bg-[#c9b394]" />
+        <span className="h-px w-8 bg-[#c9b394] dark:bg-[#412f13]" />
       </div>
       <h2 className="mt-3 mb-6 font-display text-3xl font-extrabold tracking-tight">
         What are you doing for the soil?
@@ -432,7 +445,7 @@ function CommunityActions() {
           {posts.map((post) => (
             <article key={post.id} className={`${C.card} p-5`}>
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#efe5d4] text-sm font-bold text-[#6b4a2b]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#efe5d4] dark:bg-[#1f180c] text-sm font-bold text-[#6b4a2b] dark:text-[#e3bc9a]">
                   {post.name.charAt(0).toUpperCase()}
                 </span>
                 <div>
@@ -445,7 +458,7 @@ function CommunityActions() {
                 type="button"
                 onClick={() => like(post.id)}
                 className={`mt-4 inline-flex items-center gap-1.5 text-xs font-semibold ${
-                  post.liked ? "text-[#a4532b]" : C.soft
+                  post.liked ? "text-[#a4532b] dark:text-[#e4af98]" : C.soft
                 }`}
                 aria-label={`Like ${post.name}'s post`}
               >
@@ -474,7 +487,7 @@ function CommunityActions() {
             onChange={(e) => setText(e.target.value)}
             placeholder="e.g. I started composting kitchen waste"
             maxLength={400}
-            className="min-h-28 w-full rounded-xl border border-[#e0d5c3] bg-[#faf6ef] p-3 text-sm outline-none focus:border-[#4d7a45]"
+            className="min-h-28 w-full rounded-xl border border-[#e0d5c3] dark:border-[#3d3425] bg-[#faf6ef] dark:bg-[#15120e] p-3 text-sm outline-none focus:border-[#4d7a45]"
           />
           <button
             type="submit"
@@ -502,14 +515,14 @@ function Field({
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="flex items-center gap-2 rounded-xl border border-[#e0d5c3] bg-[#faf6ef] px-3 py-3 text-[#7a6a58]">
+    <label className="flex items-center gap-2 rounded-xl border border-[#e0d5c3] dark:border-[#3d3425] bg-[#faf6ef] dark:bg-[#15120e] px-3 py-3 text-[#7a6a58] dark:text-[#cbb9a6]">
       {icon}
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         maxLength={80}
-        className="w-full bg-transparent text-sm text-[#3a2a1c] outline-none placeholder:text-[#a89a88]"
+        className="w-full bg-transparent text-sm text-[#3a2a1c] dark:text-[#e0cbba] outline-none placeholder:text-[#a89a88]"
       />
     </label>
   );

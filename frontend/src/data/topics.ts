@@ -71,7 +71,7 @@ export const TOPICS: Topic[] = [
     icon: Droplets,
     image: waterImage,
     tone: "topic-blue",
-    href: null,
+    href: "/water-scarcity",
   },
   {
     id: "heat-risk",

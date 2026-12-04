@@ -12,7 +12,14 @@ REM ---------- 1. Check Node.js ----------
 where node >nul 2>nul
 if errorlevel 1 goto no_node
 
-REM ---------- 2. Backend: find Python ----------
+REM ---------- 2. Backend: settings file ----------
+if not exist "backend\.env" (
+  copy "backend\.env.example" "backend\.env" >nul
+  echo [i] Created backend\.env - add your AI keys there, e.g. GEMINI_API_KEY=...
+  echo.
+)
+
+REM ---------- 3. Backend: find Python ----------
 set "PY="
 py -3 --version >nul 2>nul
 if not errorlevel 1 set "PY=py -3"
@@ -21,19 +28,21 @@ python --version >nul 2>nul
 if not errorlevel 1 set "PY=python"
 if defined PY goto have_python
 echo [!] Python not found - skipping the backend.
-echo     The website will still open, but news, community posts
-echo     and the live AQI check need the backend.
+echo     The website will still open, but live data, news, community
+echo     posts and the AI assistant need the backend.
 echo.
 goto frontend
 
 :have_python
-if exist "backend\.venv\installed.ok" goto start_backend
-echo [1/3] Setting up the backend - first run only, please wait...
+REM (re)install Python packages on the first run or when requirements.txt changed
+fc /b "backend\requirements.txt" "backend\.venv\installed-requirements.txt" >nul 2>nul
+if not errorlevel 1 goto start_backend
+echo [1/3] Setting up the backend packages - please wait...
 if not exist "backend\.venv\Scripts\python.exe" %PY% -m venv "backend\.venv"
 "backend\.venv\Scripts\python.exe" -m pip install --upgrade pip >nul
 "backend\.venv\Scripts\python.exe" -m pip install -r "backend\requirements.txt"
 if errorlevel 1 goto backend_failed
-echo ok> "backend\.venv\installed.ok"
+copy /y "backend\requirements.txt" "backend\.venv\installed-requirements.txt" >nul
 
 :start_backend
 echo [2/3] Starting the backend on http://127.0.0.1:8000 in a new window...
@@ -44,13 +53,16 @@ goto frontend
 echo [!] Backend setup failed - continuing with the website only.
 echo.
 
-REM ---------- 3. Frontend ----------
+REM ---------- 4. Frontend ----------
 :frontend
 cd /d "%~dp0frontend"
-if exist "node_modules\" goto run_frontend
-echo [3/3] Installing website packages - first run only, please wait...
+REM (re)install website packages on the first run or when package-lock.json changed
+fc /b "package-lock.json" "node_modules\.eco-package-lock.json" >nul 2>nul
+if not errorlevel 1 goto run_frontend
+echo [3/3] Installing website packages - please wait...
 call npm install
 if errorlevel 1 goto npm_failed
+copy /y "package-lock.json" "node_modules\.eco-package-lock.json" >nul
 
 :run_frontend
 echo.

@@ -23,7 +23,7 @@ echo       build output, caches and .env secret files...
 
 if exist "%STAGE%" rmdir /s /q "%STAGE%"
 robocopy "%~dp0." "%STAGE%\%PROJ%" /E ^
-  /XD node_modules .venv venv .output .wrangler .tanstack .nitro __pycache__ .git ^
+  /XD node_modules .venv venv .output .wrangler .tanstack .nitro __pycache__ .pytest_cache .git ^
   /XF .env *.pyc installed.ok ^
   /NFL /NDL /NJH /NJS /NP >nul
 if errorlevel 8 goto copy_failed

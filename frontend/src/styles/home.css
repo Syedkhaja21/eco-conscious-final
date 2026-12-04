@@ -335,3 +335,98 @@
     background: rgba(255, 235, 235, 1);
   }
 }
+
+/* "Your City at a Glance" – live snapshot additions */
+.glance-gps {
+  margin-top: 0.55rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-forest);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.glance-gps:hover {
+  text-decoration: underline;
+}
+
+.glance-report {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: #0f3b2e;
+  color: #ecfdf5;
+  font-size: 0.72rem;
+  text-decoration: none;
+  transition: transform 0.18s ease;
+}
+
+.glance-report:hover {
+  transform: translateY(-1px);
+}
+
+.glance-report span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.glance-report strong {
+  font-size: 0.95rem;
+}
+
+.tools-actions {
+  flex-wrap: wrap;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark mode for the home-page community feed                          */
+/* ------------------------------------------------------------------ */
+.dark .reaction-button,
+.dark .comments-section,
+.dark .comment-item,
+.dark .comment-input input,
+.dark .community-promo input,
+.dark .community-promo textarea {
+  background: var(--color-secondary);
+  border-color: var(--color-border);
+  color: var(--color-foreground);
+}
+
+.dark .reaction-button.liked,
+.dark .reaction-button.active {
+  background: color-mix(in oklab, var(--color-forest) 25%, transparent);
+}
+
+.dark .comments-heading span,
+.dark .comment-avatar {
+  background: color-mix(in oklab, var(--color-foreground) 12%, transparent);
+}
+
+.dark .comments-status,
+.dark .community-promo input::placeholder,
+.dark .community-promo textarea::placeholder {
+  color: var(--color-muted-foreground);
+}
+
+.dark .comment-input button {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.dark .delete-post-button {
+  background: color-mix(in oklab, #dc2626 18%, transparent);
+  border-color: color-mix(in oklab, #dc2626 40%, transparent);
+  color: #fca5a5;
+}
+
+.dark .glance-report {
+  background: color-mix(in oklab, var(--color-forest) 22%, var(--color-card));
+}

@@ -148,7 +148,9 @@ function AccordionList({ items }: { items: AccordItem[] }) {
             >
               <span
                 className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
-                  item.tone === "green" ? "bg-primary/10 text-primary" : "bg-sky-100 text-sky-700"
+                  item.tone === "green"
+                    ? "bg-primary/10 text-primary"
+                    : "bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300"
                 }`}
               >
                 <Icon size={23} />
@@ -202,12 +204,12 @@ function DeforestationPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f5f3ea] text-[#18352c]">
+    <main className="min-h-screen bg-[#f5f3ea] dark:bg-[#16140e] text-[#18352c] dark:text-[#b7d8cc]">
       {/* HEADER */}
       <header className="relative z-10 flex items-center justify-center px-5 py-6">
         <Link
           to="/"
-          className="absolute left-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-[#18352c] shadow-sm backdrop-blur transition hover:bg-white"
+          className="absolute left-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-[#18352c] dark:bg-card/80 dark:text-[#b7d8cc] shadow-sm backdrop-blur transition hover:bg-white dark:hover:bg-card"
           aria-label="Back to Eco Conscious"
         >
           <ArrowLeft size={19} />
@@ -219,7 +221,7 @@ function DeforestationPage() {
             <span className="text-xl font-bold tracking-tight">Eco Conscious</span>
           </div>
 
-          <p className="mt-1 text-[10px] tracking-[0.18em] text-[#71847c]">
+          <p className="mt-1 text-[10px] tracking-[0.18em] text-[#71847c] dark:text-[#a9bdb5]">
             KNOW THE EARTH. CHANGE THE FUTURE.
           </p>
         </div>
@@ -240,7 +242,7 @@ function DeforestationPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-black/35" />
 
         <div className="absolute bottom-8 right-8 hidden rounded-xl bg-white/90 px-5 py-4 text-sm shadow-lg md:block">
-          <span className="block text-xs uppercase tracking-[0.15em] text-[#71847c]">
+          <span className="block text-xs uppercase tracking-[0.15em] text-[#71847c] dark:text-[#a9bdb5]">
             A shared responsibility
           </span>
           <strong className="mt-1 block">
@@ -273,7 +275,7 @@ function DeforestationPage() {
 
       {/* STATISTICS */}
       <section className="mx-auto max-w-7xl px-5 py-10 md:px-8">
-        <div className="grid overflow-hidden rounded-2xl border border-[#dce1d9] bg-white md:grid-cols-4">
+        <div className="grid overflow-hidden rounded-2xl border border-[#dce1d9] dark:border-[#333731] bg-white dark:bg-card md:grid-cols-4">
           <Stat
             icon={<TreePine size={22} />}
             value="4.14 billion ha"
@@ -299,7 +301,7 @@ function DeforestationPage() {
           />
         </div>
 
-        <p className="mt-3 text-right text-[11px] text-[#71847c]">
+        <p className="mt-3 text-right text-[11px] text-[#71847c] dark:text-[#a9bdb5]">
           Source: FAO Global Forest Resources Assessment 2025
         </p>
       </section>
@@ -313,7 +315,7 @@ function DeforestationPage() {
             Understanding Deforestation
           </h2>
 
-          <p className="mt-5 text-sm leading-7 text-[#65776f] md:text-base">
+          <p className="mt-5 text-sm leading-7 text-[#65776f] dark:text-[#adc1b8] md:text-base">
             Deforestation is more than the loss of trees. It is the permanent conversion of forest
             land to another land use, affecting ecosystems, climate, biodiversity, and people who
             depend on forests.
@@ -324,14 +326,14 @@ function DeforestationPage() {
       </section>
 
       {/* ACTION */}
-      <section className="border-y border-[#dce1d9] bg-[#e8eee8]">
+      <section className="border-y border-[#dce1d9] dark:border-[#333731] bg-[#e8eee8] dark:bg-[#141814]">
         <div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
           <div className="mb-10">
             <Eyebrow text="TAKE ACTION" />
 
             <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">What Can We Do?</h2>
 
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#65776f] md:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#65776f] dark:text-[#adc1b8] md:text-base">
               Deforestation is a global problem, but meaningful action happens at many levels.
             </p>
           </div>
@@ -352,7 +354,7 @@ function DeforestationPage() {
               Big Change.
             </h2>
 
-            <p className="mt-5 text-sm text-[#65776f]">
+            <p className="mt-5 text-sm text-[#65776f] dark:text-[#adc1b8]">
               What are people doing in their own communities?
             </p>
 
@@ -364,15 +366,15 @@ function DeforestationPage() {
           </div>
 
           {/* SHARE */}
-          <aside className="h-fit rounded-3xl border border-[#d8ded8] bg-white p-6 shadow-sm md:p-7">
+          <aside className="h-fit rounded-3xl border border-[#d8ded8] dark:border-[#323732] bg-white dark:bg-card p-6 shadow-sm md:p-7">
             <div className="flex gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e5eee7] text-[#315d4d]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e5eee7] dark:bg-[#131914] text-[#315d4d] dark:text-[#a1d0bd]">
                 <Leaf size={22} />
               </span>
 
               <div>
                 <h3 className="text-xl font-bold">Share Your Action</h3>
-                <p className="mt-2 text-sm leading-6 text-[#718079]">
+                <p className="mt-2 text-sm leading-6 text-[#718079] dark:text-[#adbdb5]">
                   Have you done something that helps protect forests? Share it so someone else can
                   try it too.
                 </p>
@@ -394,8 +396,8 @@ function DeforestationPage() {
                 onChange={setLocation}
               />
 
-              <div className="relative rounded-xl border border-[#dce2dc] bg-[#fafbf8] p-3">
-                <div className="flex items-start gap-2 text-[#718079]">
+              <div className="relative rounded-xl border border-[#dce2dc] dark:border-[#323732] bg-[#fafbf8] dark:bg-[#11110f] p-3">
+                <div className="flex items-start gap-2 text-[#718079] dark:text-[#adbdb5]">
                   <MessageCircle size={16} className="mt-1 shrink-0" />
 
                   <textarea
@@ -404,7 +406,7 @@ function DeforestationPage() {
                     maxLength={500}
                     rows={5}
                     placeholder="What did you do to help protect forests?"
-                    className="w-full resize-none bg-transparent text-sm text-[#18352c] outline-none placeholder:text-[#9aa7a1]"
+                    className="w-full resize-none bg-transparent text-sm text-[#18352c] dark:text-[#b7d8cc] outline-none placeholder:text-[#9aa7a1]"
                   />
                 </div>
 
@@ -423,7 +425,7 @@ function DeforestationPage() {
               </button>
 
               {showThanks && (
-                <div className="flex items-center gap-2 rounded-xl bg-[#e8f2e9] p-3 text-sm text-[#315d4d]">
+                <div className="flex items-center gap-2 rounded-xl bg-[#e8f2e9] dark:bg-[#111812] p-3 text-sm text-[#315d4d] dark:text-[#a1d0bd]">
                   <ShieldCheck size={20} />
                   Thanks for sharing your action!
                 </div>
@@ -434,7 +436,7 @@ function DeforestationPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#dce1d9] bg-[#18352c] px-5 py-12 text-white md:px-8">
+      <footer className="border-t border-[#dce1d9] dark:border-[#333731] bg-[#18352c] px-5 py-12 text-white md:px-8">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <div className="flex items-center gap-2">
@@ -458,23 +460,23 @@ function DeforestationPage() {
 
 function Stat({ icon, value, text }: { icon: React.ReactNode; value: string; text: string }) {
   return (
-    <div className="border-b border-[#e2e6e1] p-6 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e8f0e9] text-[#315d4d]">
+    <div className="border-b border-[#e2e6e1] dark:border-[#333633] p-6 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e8f0e9] dark:bg-[#131813] text-[#315d4d] dark:text-[#a1d0bd]">
         {icon}
       </div>
 
       <strong className="mt-4 block text-lg">{value}</strong>
 
-      <p className="mt-2 text-xs leading-5 text-[#718079]">{text}</p>
+      <p className="mt-2 text-xs leading-5 text-[#718079] dark:text-[#adbdb5]">{text}</p>
     </div>
   );
 }
 
 function Eyebrow({ text }: { text: string }) {
   return (
-    <div className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#547467]">
+    <div className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#547467] dark:text-[#a4c6b8]">
       <span>{text}</span>
-      <span className="h-px w-8 bg-[#9db1a6]" />
+      <span className="h-px w-8 bg-[#9db1a6] dark:bg-[#26372e]" />
     </div>
   );
 }
@@ -495,9 +497,9 @@ function PostCard({
   comments: string;
 }) {
   return (
-    <article className="rounded-2xl border border-[#dce2dc] bg-white p-5 shadow-sm">
+    <article className="rounded-2xl border border-[#dce2dc] dark:border-[#323732] bg-white dark:bg-card p-5 shadow-sm">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#dfece2] text-sm font-bold text-[#315d4d]">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#dfece2] dark:bg-[#121b14] text-sm font-bold text-[#315d4d] dark:text-[#a1d0bd]">
           {name.charAt(0)}
         </span>
 
@@ -509,7 +511,9 @@ function PostCard({
         </div>
       </div>
 
-      <blockquote className="mt-5 text-sm leading-6 text-[#52655d]">“{text}”</blockquote>
+      <blockquote className="mt-5 text-sm leading-6 text-[#52655d] dark:text-[#b1c6bd]">
+        “{text}”
+      </blockquote>
 
       <div className="mt-5 flex gap-5 text-xs text-[#84938c]">
         <span className="flex items-center gap-1.5">
@@ -538,14 +542,14 @@ function InputField({
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="flex items-center gap-2 rounded-xl border border-[#dce2dc] bg-[#fafbf8] px-3 py-3 text-[#718079]">
+    <label className="flex items-center gap-2 rounded-xl border border-[#dce2dc] dark:border-[#323732] bg-[#fafbf8] dark:bg-[#11110f] px-3 py-3 text-[#718079] dark:text-[#adbdb5]">
       {icon}
 
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-transparent text-sm text-[#18352c] outline-none placeholder:text-[#9aa7a1]"
+        className="w-full bg-transparent text-sm text-[#18352c] dark:text-[#b7d8cc] outline-none placeholder:text-[#9aa7a1]"
       />
     </label>
   );

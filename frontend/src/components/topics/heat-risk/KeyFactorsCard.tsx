@@ -5,7 +5,11 @@ import type { KeyFactor } from "@/data/heatRisk";
 
 export function KeyFactorsCard({ factors }: { factors: KeyFactor[] }) {
   return (
-    <SectionCard icon={Sun} title="Key Factors in Your City" subtitle="Estimated contribution mix">
+    <SectionCard
+      icon={Sun}
+      title="What Drives Heat Islands"
+      subtitle="Feature importance of the Eco Conscious ML model"
+    >
       <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
         <div className="h-48 w-48 shrink-0">
           <ResponsiveContainer width="100%" height="100%">

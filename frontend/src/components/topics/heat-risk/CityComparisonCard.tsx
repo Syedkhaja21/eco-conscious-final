@@ -9,20 +9,20 @@ const TONE_COLOR: Record<CityUhi["tone"], string> = {
 };
 
 export function CityComparisonCard({ cities }: { cities: CityUhi[] }) {
-  const max = Math.max(...cities.map((c) => c.uhi), 4);
+  const max = Math.max(...cities.map((c) => Math.abs(c.uhi)), 4);
 
   return (
     <SectionCard
       icon={BarChart3}
       iconClassName="text-leaf"
       title="How Does Your City Compare?"
-      subtitle="Mock UHI estimates for selected global cities"
+      subtitle="Measured heat island of nearby cities (training dataset)"
     >
       <ul className="space-y-3">
         {cities.map((c) => (
           <li
             key={c.city}
-            className="grid grid-cols-[minmax(0,88px)_minmax(0,1fr)_auto] items-center gap-3"
+            className="grid grid-cols-[minmax(0,130px)_minmax(0,1fr)_auto] items-center gap-3"
           >
             <span className="truncate text-right text-xs font-semibold text-foreground">
               {c.city}
@@ -31,12 +31,15 @@ export function CityComparisonCard({ cities }: { cities: CityUhi[] }) {
               <span
                 className="block h-full rounded-full"
                 style={{
-                  width: `${(c.uhi / max) * 100}%`,
+                  width: `${(Math.max(0, c.uhi) / max) * 100}%`,
                   backgroundColor: TONE_COLOR[c.tone],
                 }}
               />
             </span>
-            <span className="text-xs font-bold text-foreground">+{c.uhi.toFixed(1)} °C</span>
+            <span className="text-xs font-bold text-foreground">
+              {c.uhi >= 0 ? "+" : ""}
+              {c.uhi.toFixed(1)} °C
+            </span>
           </li>
         ))}
       </ul>

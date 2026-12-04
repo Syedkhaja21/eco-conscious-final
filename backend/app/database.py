@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 from dotenv import load_dotenv
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 load_dotenv()
@@ -34,3 +34,32 @@ def test_database_connection():
         print("❌ Database connection failed!")
         print(e)
         return False
+
+
+def ensure_schema():
+    """
+    Add columns introduced after the first release to an existing database
+    (create_all() only creates missing tables, it never alters old ones).
+    """
+    upgrades = {
+        "community_actions": {"delete_token": "VARCHAR(64)"},
+        "users": {
+            "password_hash": "VARCHAR(255)",
+            "home_query": "VARCHAR(120)",
+            "home_label": "VARCHAR(200)",
+            "home_lat": "FLOAT",
+            "home_lon": "FLOAT",
+            "aqi_threshold": "INTEGER DEFAULT 201",
+            "heat_alerts": "BOOLEAN DEFAULT 1",
+            "email_alerts": "BOOLEAN DEFAULT 0",
+        },
+    }
+    inspector = inspect(engine)
+    with engine.begin() as connection:
+        for table, columns in upgrades.items():
+            if table not in inspector.get_table_names():
+                continue
+            existing = {c["name"] for c in inspector.get_columns(table)}
+            for column, ddl in columns.items():
+                if column not in existing:
+                    connection.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {ddl}"))

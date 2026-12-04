@@ -1,0 +1,90 @@
+import {
+  Award,
+  BellRing,
+  Bike,
+  CalendarCheck,
+  Droplets,
+  Filter,
+  Flame,
+  Footprints,
+  GlassWater,
+  Leaf,
+  Lightbulb,
+  MessageCircle,
+  Recycle,
+  Salad,
+  Shirt,
+  ShoppingBag,
+  ShowerHead,
+  Sparkles,
+  Sprout,
+  TreePine,
+  Trophy,
+  Utensils,
+  WashingMachine,
+  Waves,
+  Wind,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+
+/** Icon names sent by the backend (challenges + badges) -> components. */
+export const ICONS: Record<string, LucideIcon> = {
+  Award,
+  BellRing,
+  Bike,
+  CalendarCheck,
+  Droplets,
+  Filter,
+  Flame,
+  Footprints,
+  GlassWater,
+  Lightbulb,
+  MessageCircle,
+  Recycle,
+  Salad,
+  Shirt,
+  ShoppingBag,
+  ShowerHead,
+  Sparkles,
+  Sprout,
+  TreePine,
+  Trophy,
+  Utensils,
+  WashingMachine,
+  Waves,
+  Wind,
+  Wrench,
+};
+
+export const iconFor = (name: string): LucideIcon => ICONS[name] ?? Leaf;
+
+export const CATEGORY_STYLE: Record<string, { label: string; chip: string }> = {
+  water: { label: "Water", chip: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200" },
+  waste: {
+    label: "Waste",
+    chip: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200",
+  },
+  transport: {
+    label: "Transport",
+    chip: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200",
+  },
+  energy: {
+    label: "Energy",
+    chip: "bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-200",
+  },
+  food: { label: "Food", chip: "bg-lime-100 text-lime-800 dark:bg-lime-950 dark:text-lime-200" },
+  microfiber: {
+    label: "Microfibre",
+    chip: "bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-200",
+  },
+  soil: {
+    label: "Soil",
+    chip: "bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-200",
+  },
+  air: { label: "Air", chip: "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-200" },
+  community: {
+    label: "Community",
+    chip: "bg-pink-100 text-pink-800 dark:bg-pink-950 dark:text-pink-200",
+  },
+};

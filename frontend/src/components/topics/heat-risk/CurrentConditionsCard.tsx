@@ -5,7 +5,7 @@ import {
   Sprout,
   Building2,
   Mountain,
-  Users,
+  Flame,
   type LucideIcon,
 } from "lucide-react";
 import { SectionCard } from "./SectionCard";
@@ -19,15 +19,23 @@ interface Row {
 
 export function CurrentConditionsCard({ data }: { data: CurrentConditions }) {
   const rows: Row[] = [
-    { icon: Thermometer, label: "Temperature", value: `${data.temperatureC} °C` },
-    { icon: Droplet, label: "Humidity", value: `${data.humidityPct} %` },
+    {
+      icon: Thermometer,
+      label: "Temperature (now)",
+      value: data.temperatureC != null ? `${data.temperatureC} °C` : "–",
+    },
+    {
+      icon: Droplet,
+      label: "Humidity (now)",
+      value: data.humidityPct != null ? `${data.humidityPct} %` : "–",
+    },
     { icon: Sprout, label: "NDVI (Vegetation)", value: data.ndvi.toFixed(2) },
     { icon: Building2, label: "Built-up Area", value: `${data.builtUpPct} %` },
     { icon: Mountain, label: "Elevation", value: `${data.elevationM} m` },
     {
-      icon: Users,
-      label: "Population Density",
-      value: `${data.populationDensity.toLocaleString("en-US")} /km²`,
+      icon: Flame,
+      label: "Land Surface Temp. (avg)",
+      value: data.landSurfaceTempC != null ? `${data.landSurfaceTempC.toFixed(1)} °C` : "–",
     },
   ];
 
@@ -36,7 +44,7 @@ export function CurrentConditionsCard({ data }: { data: CurrentConditions }) {
       icon={Sun}
       iconClassName="text-heat-warm"
       title="Current Conditions"
-      subtitle="Mock weather and environmental data"
+      subtitle="Live weather (Open-Meteo) + land data of the nearest dataset city"
     >
       <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
         {rows.map((row) => (

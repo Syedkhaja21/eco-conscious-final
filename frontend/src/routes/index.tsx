@@ -20,6 +20,35 @@ import treesImage from "@/assets/images/home/community-trees.jpg";
 import beachImage from "@/assets/images/home/community-beach.jpg";
 import gardenImage from "@/assets/images/home/community-garden.jpg";
 import { TOPICS } from "@/data/topics";
+import { LiveEarth } from "@/components/home/LiveEarth";
+import { HeaderTools } from "@/components/account/HeaderTools";
+import {
+  aqiColor,
+  getReport,
+  rememberPlace,
+  scoreColor,
+  uhiColor,
+  type EcoReport,
+} from "@/lib/api";
+
+/** Delete tokens of posts created in this browser (only the author may delete). */
+const OWN_POSTS_KEY = "eco-conscious:own-posts";
+
+function readOwnPosts(): Record<string, string> {
+  try {
+    return JSON.parse(window.localStorage.getItem(OWN_POSTS_KEY) ?? "{}");
+  } catch {
+    return {};
+  }
+}
+
+function writeOwnPosts(posts: Record<string, string>) {
+  try {
+    window.localStorage.setItem(OWN_POSTS_KEY, JSON.stringify(posts));
+  } catch {
+    /* storage unavailable */
+  }
+}
 
 const API_BASE_URL = import.meta.env["VITE_API_BASE_URL"] || "http://127.0.0.1:8000";
 type NewsItem = {
@@ -111,7 +140,9 @@ function SectionIntro({
 function EcoConsciousHome() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [city, setCity] = useState("");
-  const [searchedCity, setSearchedCity] = useState("");
+  const [glance, setGlance] = useState<EcoReport | null>(null);
+  const [glanceLoading, setGlanceLoading] = useState(false);
+  const [ownPosts, setOwnPosts] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
   const [postName, setPostName] = useState("");
   const [postLocation, setPostLocation] = useState("");
@@ -179,16 +210,57 @@ function EcoConsciousHome() {
     fetchCommunityPosts();
   }, []);
 
+  useEffect(() => setOwnPosts(readOwnPosts()), []);
+
+  const loadGlance = async (query: { q?: string; lat?: number; lon?: number }) => {
+    setGlanceLoading(true);
+    try {
+      const report = await getReport(query);
+      setGlance(report);
+      rememberPlace({
+        latitude: report.location.latitude,
+        longitude: report.location.longitude,
+        label: report.location.label,
+        query: query.q ?? `${report.location.latitude}, ${report.location.longitude}`,
+      });
+    } catch (error) {
+      setGlance(null);
+      setNotice(error instanceof Error ? error.message : "Could not load that place.");
+    } finally {
+      setGlanceLoading(false);
+    }
+  };
+
   const handleSearch = () => {
     const value = city.trim();
 
     if (!value) {
-      setNotice("Enter a city to see its live environmental snapshot.");
+      setNotice("Enter a pincode, coordinates or a city to see its live snapshot.");
       return;
     }
 
-    setSearchedCity(value);
-    setNotice(`${value} is ready for a live AQI and heat-risk connection.`);
+    void loadGlance({ q: value });
+  };
+
+  const handleGps = () => {
+    if (!("geolocation" in navigator)) {
+      setNotice("Your browser does not support location access.");
+      return;
+    }
+    setGlanceLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(5));
+        const lon = Number(pos.coords.longitude.toFixed(5));
+        setCity(`${lat}, ${lon}`);
+        void loadGlance({ lat, lon });
+      },
+      () => {
+        setGlanceLoading(false);
+        setNotice("Location permission was denied. Type a pincode instead.");
+      },
+      { enableHighAccuracy: true, timeout: 12000 },
+    );
   };
   const handleLike = async (actionId: number) => {
     if (likedPosts.includes(actionId)) {
@@ -229,6 +301,7 @@ function EcoConsciousHome() {
     try {
       const response = await fetch(`${API_BASE_URL}/api/community/actions/${actionId}`, {
         method: "DELETE",
+        headers: { "X-Delete-Token": ownPosts[String(actionId)] ?? "" },
       });
 
       if (!response.ok) {
@@ -236,6 +309,10 @@ function EcoConsciousHome() {
       }
 
       setCommunityPosts((previous) => previous.filter((post) => post.id !== actionId));
+      const remaining = { ...ownPosts };
+      delete remaining[String(actionId)];
+      setOwnPosts(remaining);
+      writeOwnPosts(remaining);
 
       setNotice("Community post deleted successfully!");
     } catch (error) {
@@ -351,9 +428,14 @@ function EcoConsciousHome() {
         throw new Error("Failed to share post");
       }
 
-      const newPost = await response.json();
+      const { delete_token: deleteToken, ...newPost } = await response.json();
 
       setCommunityPosts((previous) => [newPost, ...previous]);
+      if (deleteToken) {
+        const updated = { ...readOwnPosts(), [String(newPost.id)]: deleteToken };
+        setOwnPosts(updated);
+        writeOwnPosts(updated);
+      }
 
       setPostName("");
       setPostLocation("");
@@ -380,7 +462,9 @@ function EcoConsciousHome() {
             {[
               ["Home", "#top"],
               ["Explore", "#topics"],
-              ["Tools", "#tools"],
+              ["Eco Report", "/report"],
+              ["Live Map", "/map"],
+              ["Challenges", "/challenges"],
               ["Community", "#community"],
               ["About", "/about"],
             ].map(([label, href], index) => (
@@ -398,20 +482,13 @@ function EcoConsciousHome() {
           <div className="nav-actions">
             <button
               className="icon-button nav-search"
-              aria-label="Search Eco Conscious"
-              onClick={() => document.getElementById("city-search")?.focus()}
+              aria-label="Quick search (Ctrl+K)"
+              onClick={() => window.dispatchEvent(new CustomEvent("eco:command"))}
             >
               <Search size={20} strokeWidth={1.7} />
             </button>
 
-            <Button
-              className="button-primary nav-cta"
-              onClick={() =>
-                handleAction("Welcome to Eco Conscious — your next positive action starts here.")
-              }
-            >
-              Get Started <ArrowRight size={15} />
-            </Button>
+            <HeaderTools compact />
 
             <button
               className="icon-button menu-button"
@@ -577,6 +654,11 @@ function EcoConsciousHome() {
                   Check AQI <ArrowRight size={15} />
                 </a>
               </Button>
+              <Button className="button-soft" asChild>
+                <a href="/report">
+                  Eco Report Card <ArrowRight size={15} />
+                </a>
+              </Button>
             </div>
           </div>
 
@@ -595,8 +677,8 @@ function EcoConsciousHome() {
                   id="city-search"
                   value={city}
                   onChange={(event) => setCity(event.target.value)}
-                  placeholder="Search a city..."
-                  aria-label="Search a city"
+                  placeholder="Pincode, coordinates or city…"
+                  aria-label="Pincode, coordinates or city"
                 />
 
                 <button type="submit" aria-label="Search city">
@@ -604,14 +686,26 @@ function EcoConsciousHome() {
                 </button>
               </form>
 
+              <button type="button" className="glance-gps" onClick={handleGps}>
+                📍 Use my location
+              </button>
+
               <div className="result-grid">
                 <div className="result-card result-aqi">
                   <Leaf size={20} />
 
                   <span>
                     AQI
-                    <strong>{searchedCity ? "--" : "--"}</strong>
-                    <small>Air Quality Index</small>
+                    <strong
+                      style={
+                        glance?.air.ok ? { color: aqiColor(glance.air.data.aqi.value) } : undefined
+                      }
+                    >
+                      {glanceLoading ? "…" : glance?.air.ok ? glance.air.data.aqi.value : "--"}
+                    </strong>
+                    <small>
+                      {glance?.air.ok ? glance.air.data.aqi.category : "Air Quality Index"}
+                    </small>
                   </span>
                 </div>
 
@@ -620,17 +714,50 @@ function EcoConsciousHome() {
 
                   <span>
                     Heat Risk
-                    <strong>-- °C</strong>
-                    <small>Predicted UHI</small>
+                    <strong
+                      style={
+                        glance?.heat.ok ? { color: uhiColor(glance.heat.data.uhi_c) } : undefined
+                      }
+                    >
+                      {glanceLoading
+                        ? "…"
+                        : glance?.heat.ok
+                          ? `${glance.heat.data.uhi_c > 0 ? "+" : ""}${glance.heat.data.uhi_c.toFixed(1)} °C`
+                          : "-- °C"}
+                    </strong>
+                    <small>
+                      {glance?.weather.ok && glance.weather.data.feels_like_c != null
+                        ? `Feels like ${Math.round(glance.weather.data.feels_like_c)}°C`
+                        : "Predicted UHI"}
+                    </small>
                   </span>
                 </div>
               </div>
 
+              {glance && !glanceLoading && (
+                <a
+                  className="glance-report"
+                  href={`/report?lat=${glance.location.latitude}&lon=${glance.location.longitude}`}
+                >
+                  <span>
+                    Eco Score{" "}
+                    <strong style={{ color: scoreColor(glance.score.score) }}>
+                      {glance.score.score ?? "–"}
+                    </strong>
+                    /100 · {glance.score.label}
+                  </span>
+                  <span>
+                    Full report <ArrowRight size={14} />
+                  </span>
+                </a>
+              )}
+
               <p className="search-status" aria-live="polite">
-                {notice ||
-                  (searchedCity
-                    ? `Snapshot for ${searchedCity}`
-                    : "Search a city to start exploring")}
+                {glanceLoading
+                  ? "Fetching live data…"
+                  : glance
+                    ? `Live snapshot for ${glance.location.label}`
+                    : "Try 500032, 17.38, 78.48 or Mumbai"}
               </p>
             </div>
 
@@ -643,6 +770,8 @@ function EcoConsciousHome() {
             </div>
           </div>
         </section>
+
+        <LiveEarth />
 
         <section id="news" className="content-section site-shell" aria-labelledby="news-title">
           <SectionIntro
@@ -788,15 +917,17 @@ function EcoConsciousHome() {
                       <MessageCircle size={15} />
                       <span>{post.comments}</span>
                     </button>
-                    <button
-                      type="button"
-                      className="delete-post-button"
-                      onClick={() => handleDeletePost(post.id)}
-                      aria-label={`Delete ${post.name}'s post`}
-                    >
-                      <Trash2 size={18} />
-                      <span>Delete</span>
-                    </button>
+                    {ownPosts[String(post.id)] && (
+                      <button
+                        type="button"
+                        className="delete-post-button"
+                        onClick={() => handleDeletePost(post.id)}
+                        aria-label={`Delete your post`}
+                      >
+                        <Trash2 size={18} />
+                        <span>Delete</span>
+                      </button>
+                    )}
                   </div>
 
                   {openComments === post.id && (
@@ -920,11 +1051,10 @@ function EcoConsciousHome() {
 
             <p>Awareness today. A brighter tomorrow.</p>
 
-            <Button
-              className="button-primary"
-              onClick={() => handleAction("Thanks for taking the first step with Eco Conscious.")}
-            >
-              Get Started <ArrowRight size={15} />
+            <Button className="button-primary" asChild>
+              <a href="/challenges">
+                Get Started <ArrowRight size={15} />
+              </a>
             </Button>
           </div>
         </section>
@@ -937,7 +1067,8 @@ function EcoConsciousHome() {
           <nav className="footer-nav" aria-label="Footer navigation">
             <a href="#top">Home</a>
             <a href="#topics">Explore</a>
-            <a href="#tools">Tools</a>
+            <a href="/report">Eco Report</a>
+            <a href="/map">Live Map</a>
             <a href="#community">Community</a>
             <Link to="/about">About</Link>
           </nav>

@@ -11,12 +11,17 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AirQualityRouteImport } from './routes/air-quality'
+import { Route as ChallengesRouteImport } from './routes/challenges'
 import { Route as DeforestationRouteImport } from './routes/deforestation'
 import { Route as HeatRiskRouteImport } from './routes/heat-risk'
+import { Route as MapRouteImport } from './routes/map'
 import { Route as MicrofiberPollutionRouteImport } from './routes/microfiber-pollution'
+import { Route as ReportRouteImport } from './routes/report'
 import { Route as SoilHealthRouteImport } from './routes/soil-health'
 import { Route as TopicsRouteImport } from './routes/topics'
+import { Route as WaterScarcityRouteImport } from './routes/water-scarcity'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,9 +33,19 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AirQualityRoute = AirQualityRouteImport.update({
   id: '/air-quality',
   path: '/air-quality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChallengesRoute = ChallengesRouteImport.update({
+  id: '/challenges',
+  path: '/challenges',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DeforestationRoute = DeforestationRouteImport.update({
@@ -43,9 +58,19 @@ const HeatRiskRoute = HeatRiskRouteImport.update({
   path: '/heat-risk',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MicrofiberPollutionRoute = MicrofiberPollutionRouteImport.update({
   id: '/microfiber-pollution',
   path: '/microfiber-pollution',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportRoute = ReportRouteImport.update({
+  id: '/report',
+  path: '/report',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SoilHealthRoute = SoilHealthRouteImport.update({
@@ -58,80 +83,120 @@ const TopicsRoute = TopicsRouteImport.update({
   path: '/topics',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WaterScarcityRoute = WaterScarcityRouteImport.update({
+  id: '/water-scarcity',
+  path: '/water-scarcity',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/air-quality': typeof AirQualityRoute
+  '/challenges': typeof ChallengesRoute
   '/deforestation': typeof DeforestationRoute
   '/heat-risk': typeof HeatRiskRoute
+  '/map': typeof MapRoute
   '/microfiber-pollution': typeof MicrofiberPollutionRoute
+  '/report': typeof ReportRoute
   '/soil-health': typeof SoilHealthRoute
   '/topics': typeof TopicsRoute
+  '/water-scarcity': typeof WaterScarcityRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/air-quality': typeof AirQualityRoute
+  '/challenges': typeof ChallengesRoute
   '/deforestation': typeof DeforestationRoute
   '/heat-risk': typeof HeatRiskRoute
+  '/map': typeof MapRoute
   '/microfiber-pollution': typeof MicrofiberPollutionRoute
+  '/report': typeof ReportRoute
   '/soil-health': typeof SoilHealthRoute
   '/topics': typeof TopicsRoute
+  '/water-scarcity': typeof WaterScarcityRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/air-quality': typeof AirQualityRoute
+  '/challenges': typeof ChallengesRoute
   '/deforestation': typeof DeforestationRoute
   '/heat-risk': typeof HeatRiskRoute
+  '/map': typeof MapRoute
   '/microfiber-pollution': typeof MicrofiberPollutionRoute
+  '/report': typeof ReportRoute
   '/soil-health': typeof SoilHealthRoute
   '/topics': typeof TopicsRoute
+  '/water-scarcity': typeof WaterScarcityRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/account'
     | '/air-quality'
+    | '/challenges'
     | '/deforestation'
     | '/heat-risk'
+    | '/map'
     | '/microfiber-pollution'
+    | '/report'
     | '/soil-health'
     | '/topics'
+    | '/water-scarcity'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/account'
     | '/air-quality'
+    | '/challenges'
     | '/deforestation'
     | '/heat-risk'
+    | '/map'
     | '/microfiber-pollution'
+    | '/report'
     | '/soil-health'
     | '/topics'
+    | '/water-scarcity'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/account'
     | '/air-quality'
+    | '/challenges'
     | '/deforestation'
     | '/heat-risk'
+    | '/map'
     | '/microfiber-pollution'
+    | '/report'
     | '/soil-health'
     | '/topics'
+    | '/water-scarcity'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AccountRoute: typeof AccountRoute
   AirQualityRoute: typeof AirQualityRoute
+  ChallengesRoute: typeof ChallengesRoute
   DeforestationRoute: typeof DeforestationRoute
   HeatRiskRoute: typeof HeatRiskRoute
+  MapRoute: typeof MapRoute
   MicrofiberPollutionRoute: typeof MicrofiberPollutionRoute
+  ReportRoute: typeof ReportRoute
   SoilHealthRoute: typeof SoilHealthRoute
   TopicsRoute: typeof TopicsRoute
+  WaterScarcityRoute: typeof WaterScarcityRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -150,11 +215,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/air-quality': {
       id: '/air-quality'
       path: '/air-quality'
       fullPath: '/air-quality'
       preLoaderRoute: typeof AirQualityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/challenges': {
+      id: '/challenges'
+      path: '/challenges'
+      fullPath: '/challenges'
+      preLoaderRoute: typeof ChallengesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/deforestation': {
@@ -171,11 +250,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HeatRiskRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/microfiber-pollution': {
       id: '/microfiber-pollution'
       path: '/microfiber-pollution'
       fullPath: '/microfiber-pollution'
       preLoaderRoute: typeof MicrofiberPollutionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report': {
+      id: '/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof ReportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/soil-health': {
@@ -192,18 +285,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TopicsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/water-scarcity': {
+      id: '/water-scarcity'
+      path: '/water-scarcity'
+      fullPath: '/water-scarcity'
+      preLoaderRoute: typeof WaterScarcityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AccountRoute: AccountRoute,
   AirQualityRoute: AirQualityRoute,
+  ChallengesRoute: ChallengesRoute,
   DeforestationRoute: DeforestationRoute,
   HeatRiskRoute: HeatRiskRoute,
+  MapRoute: MapRoute,
   MicrofiberPollutionRoute: MicrofiberPollutionRoute,
+  ReportRoute: ReportRoute,
   SoilHealthRoute: SoilHealthRoute,
   TopicsRoute: TopicsRoute,
+  WaterScarcityRoute: WaterScarcityRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -15,15 +15,15 @@ export function TemperatureComparisonCard({ data }: { data: HourlyTemp[] }) {
   return (
     <SectionCard
       icon={Activity}
-      title="Temperature Comparison"
-      subtitle="Mock urban vs. surrounding rural areas"
+      title="Next 24 Hours"
+      subtitle="Hourly temperature and how hot it feels (Open-Meteo)"
     >
       <div className="flex flex-wrap items-center gap-4 pb-2">
         <span className="flex items-center gap-2 text-xs font-medium text-foreground">
-          <span className="size-2.5 rounded-full bg-heat-hot" /> Urban (Your City)
+          <span className="size-2.5 rounded-full bg-heat-hot" /> Feels like
         </span>
         <span className="flex items-center gap-2 text-xs font-medium text-foreground">
-          <span className="size-2.5 rounded-full bg-leaf" /> Surrounding Rural Areas
+          <span className="size-2.5 rounded-full bg-leaf" /> Air temperature
         </span>
       </div>
 
@@ -33,7 +33,7 @@ export function TemperatureComparisonCard({ data }: { data: HourlyTemp[] }) {
             <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
             <XAxis
               dataKey="hour"
-              interval={1}
+              interval={3}
               tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
               tickLine={false}
               axisLine={{ stroke: "var(--chart-grid)" }}
@@ -55,26 +55,29 @@ export function TemperatureComparisonCard({ data }: { data: HourlyTemp[] }) {
             />
             <Line
               type="monotone"
-              dataKey="urban"
-              name="Urban"
+              dataKey="feels"
+              name="Feels like"
               stroke="var(--heat-hot)"
               strokeWidth={2}
-              dot={{ r: 2.5 }}
+              dot={false}
               isAnimationActive={false}
             />
             <Line
               type="monotone"
-              dataKey="rural"
-              name="Rural"
+              dataKey="temp"
+              name="Temperature"
               stroke="var(--leaf)"
               strokeWidth={2}
-              dot={{ r: 2.5 }}
+              dot={false}
               isAnimationActive={false}
             />
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">Illustrative mock daily curve.</p>
+      <p className="mt-2 text-xs text-muted-foreground">
+        &ldquo;Feels like&rdquo; adds the effect of humidity and wind – it is what your body
+        experiences.
+      </p>
     </SectionCard>
   );
 }

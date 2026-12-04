@@ -104,3 +104,54 @@ This document compares the original **EarthAware** folder with the reorganized
 | `ml/data/processed/EarthAware_heat_dataset_V4.csv` | `ml/data/processed/heat_dataset_v4.csv` |
 | `AI_INTEGRATION.md` | `docs/AI_INTEGRATION.md` |
 | *(new)* | `routes/about.tsx`, `routes/soil-health.tsx`, `components/topics/soil-health/`, `data/topics.ts` |
+
+---
+
+## Part D — Version 2: new features
+
+| Area | What was added |
+|---|---|
+| **Location search** | One search box everywhere: 6-digit pincode, coordinates (`17.385, 78.487`, also `17.38N 78.48E`), place names, or GPS ("My location"). Pincodes come from the bundled official India Post directory (`backend/data/pincodes.db`, built by `scripts/build_pincode_db.py`; swapped and misplaced coordinates cleaned, junk codes like 999999 removed). |
+| **Eco Report Card** (`/report`) | Eco Score 0–100 (air 40%, heat 30%, soil 15%, greenery 15% – formula shown on the page), CPCB AQI now + 5-day forecast, hourly PM chart with the **cleanest 3-hour window to go outside**, weather & heat-stress band, UV, soil moisture/temperature, rain in the last 7 days, SoilGrids pH / organic carbon / nitrogen / texture, ML heat island, plain-language summary, download as PNG, copy link, compare two places, "pick your post office" for a closer pincode point. Each data source can fail on its own without breaking the page. |
+| **Heat-island ML model** | `ml/train_heat_model.py` trains a Gradient Boosting model on the 6,021-city dataset (5-fold CV R² 0.38, MAE 1.09 °C vs 1.40 °C baseline) and exports it as JSON, so the backend needs no scikit-learn. What-if simulator (built-up area, vegetation) with honest notes on what the model learned. |
+| **Heat Risk page** | Was 100% mock data with a fixed city list. Now uses live weather, the ML prediction, the model's real feature importance, nearby measured cities and the what-if simulator; any pincode/place/GPS. |
+| **AI assistant** | Floating button at the bottom-right of every page. Knowledge base of the whole project, live data via tool calling (`get_location_report`, `heat_what_if`), photos, voice input, read-aloud, multilingual. Providers: Gemini, OpenRouter, NVIDIA NIM, OmniRoute, Ollama – auto-selection, per-chat switching, automatic fallback, and an offline mode. |
+| **Live map** (`/map`) | Leaflet + OpenStreetMap, 6,021 cities coloured by heat island, click anywhere for a live mini report. |
+| **Live Earth globe** | WebGL globe (cobe) on the home page with the strongest heat islands and a location search. |
+| **Water Scarcity page** | Was "coming soon". Facts (WHO/UNICEF, World Bank, FAO, CGWB), causes, impacts, India focus, daily water-footprint calculator vs the 135 L/day norm, solutions, rain check for your area. |
+| **Ctrl+K quick search** | Pages, topics, pincodes and coordinates from anywhere. |
+| **Home page** | "Your City at a Glance" now shows real AQI, heat island, feels-like and Eco Score; new nav links (Eco Report, Live Map). |
+| **Installable** | Web-app manifest + icons. |
+
+### More problems found and fixed in version 2
+
+1. **Heat Risk colours were never defined.** Classes such as `bg-heat-hot`, `text-leaf`, `bg-panel`,
+   `text-hero-ink` had no matching theme colours, so the gauge and pie chart were black, chart lines and the
+   hero title invisible and the location bar transparent. The palette is now defined in `styles/global.css`.
+2. **Anyone could delete any community post.** Each new post now gets a secret delete token that only the
+   creating browser keeps; the API refuses deletes without it (an optional `ADMIN_KEY` can delete anything).
+   Existing databases are upgraded automatically (`ensure_schema()`).
+3. **Heat Risk navbar/footer had dead links and an "About/Resources/Contact" set that went nowhere** – now real links.
+4. **AI only worked with Gemini** – now five providers with fallback; the AI endpoint returns a clear 503 instead of a crash.
+5. **The start script never updated packages once `node_modules` existed**, so new libraries would never be
+   installed. It now re-installs when `package-lock.json` or `requirements.txt` change, and creates `backend\.env`.
+
+### Known limitations
+
+* Air quality values are CAMS model estimates (~45 km grid), not ground-station readings.
+* Pincode positions are approximate (median of post-office records; some official coordinates are wrong).
+* The heat-island model explains about 38% of the variation between cities; for places far from any
+  dataset city its confidence is shown as "fair" or "low".
+* Photo questions need a vision-capable model (Gemini works; for Ollama use e.g. a `-vl` model).
+
+---
+
+## Part E — Version 3: accounts, eco challenges, alerts, dark mode
+
+| Area | What was added |
+|---|---|
+| **Accounts** | Register / sign in / sign out / edit name / delete account. Passwords: PBKDF2-HMAC-SHA256 with a random salt and 240,000 iterations (Python standard library). Sessions: random token in the browser, only its SHA-256 hash in the database, 30-day expiry. Wrong-password rate limit (8 tries / 15 min). The old unused `users` table is reused and upgraded automatically. |
+| **Eco challenges** | 20 challenges (10 daily, 6 weekly, 4 one-time) across water, waste, transport, energy, food, microfibre, soil, air and community; points, 6 levels, streaks, 11 badges, estimated impact (water, CO₂, plastic), 30-day activity chart, weekly / all-time leaderboard (first name + initial only). A database constraint prevents counting the same challenge twice in a period. Setting up alerts and posting on the community board award their challenges automatically. |
+| **Pollution & heat alerts** | Home location (pincode / coordinates / GPS), AQI level (101 / 201 / 301 / 401), heat alerts (feels like ≥ 33 °C, danger ≥ 39 °C), tomorrow's forecast alerts. Shown in a header bell, as pop-ups and as browser notifications; checked on page load and every 30 minutes. Optional e-mail via SMTP with a background checker. One alert per kind per day. |
+| **Dark mode** | Toggle in every header and in Ctrl+K, remembered per browser, follows the computer setting by default, applied before the first paint (no white flash). New forest-green dark palette; the microfibre, heat-risk and home styles got dark values; hard-coded colours on the other pages got matching dark variants. |
+| **Tests** | `tests/test_accounts.py` (9 tests): hashing, sessions, logout, rate limit, account deletion, challenge points / double counting / undo, streaks, badges, leaderboard, alerts, de-duplication, danger levels, e-mail. Shared mocks moved to `tests/conftest.py`. |

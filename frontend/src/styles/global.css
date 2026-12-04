@@ -144,38 +144,62 @@
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
+  color-scheme: dark;
+  --background: oklch(0.165 0.018 170);
+  --foreground: oklch(0.95 0.012 140);
+  --card: oklch(0.21 0.02 168);
+  --card-foreground: oklch(0.95 0.012 140);
+  --popover: oklch(0.21 0.02 168);
+  --popover-foreground: oklch(0.95 0.012 140);
+  --primary: oklch(0.74 0.14 160);
+  --primary-foreground: oklch(0.18 0.03 165);
+  --secondary: oklch(0.27 0.025 165);
+  --secondary-foreground: oklch(0.93 0.015 140);
+  --muted: oklch(0.27 0.025 165);
+  --muted-foreground: oklch(0.73 0.025 155);
+  --accent: oklch(0.3 0.04 160);
+  --accent-foreground: oklch(0.95 0.012 140);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(1 0 0 / 11%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --ring: oklch(0.6 0.1 163);
+  --chart-1: oklch(0.7 0.19 41);
+  --chart-2: oklch(0.7 0.13 185);
+  --chart-3: oklch(0.72 0.12 230);
+  --chart-4: oklch(0.83 0.17 84);
+  --chart-5: oklch(0.77 0.17 70);
+  --sidebar: oklch(0.21 0.02 168);
+  --sidebar-foreground: oklch(0.95 0.012 140);
+  --sidebar-primary: oklch(0.74 0.14 160);
+  --sidebar-primary-foreground: oklch(0.18 0.03 165);
+  --sidebar-accent: oklch(0.27 0.025 165);
+  --sidebar-accent-foreground: oklch(0.95 0.012 140);
+  --sidebar-border: oklch(1 0 0 / 11%);
+  --sidebar-ring: oklch(0.6 0.1 163);
+  /* brand colours */
+  --forest: oklch(0.78 0.13 160);
+  --forest-strong: oklch(0.9 0.07 155);
+  --sage: oklch(0.3 0.05 152);
+  --sage-light: oklch(0.245 0.03 155);
+  --sky: oklch(0.3 0.05 230);
+  --peach: oklch(0.32 0.05 60);
+  --ivory: oklch(0.2 0.02 168);
+  --ink-soft: oklch(0.8 0.025 158);
+  /* microfiber page */
+  --mf-ink: oklch(0.93 0.025 250);
+  --mf-blue: oklch(0.72 0.14 250);
+  --mf-blue-soft: oklch(0.62 0.1 245);
+  --mf-teal: oklch(0.76 0.11 185);
+  --mf-green: oklch(0.72 0.12 155);
+  --mf-page: oklch(0.165 0.022 240);
+  --mf-panel: oklch(0.215 0.026 245);
+  --mf-tint: oklch(0.26 0.035 235);
+  --mf-tint-green: oklch(0.26 0.035 175);
+  --mf-tint-rose: oklch(0.27 0.035 20);
+  --mf-line: oklch(1 0 0 / 12%);
+  --mf-body: oklch(0.78 0.03 250);
+  --mf-rose: oklch(0.72 0.16 22);
 }
 
 @layer base {
@@ -257,7 +281,7 @@
   .main-nav {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 2.4vw, 2.5rem);
+    gap: clamp(0.8rem, 1.7vw, 2rem);
   }
   .main-nav a,
   .footer-nav a {
@@ -989,7 +1013,7 @@
   .notice-toast {
     position: fixed;
     z-index: 50;
-    right: 1.25rem;
+    left: 1.25rem;
     bottom: 1.25rem;
     display: flex;
     align-items: center;
@@ -1215,4 +1239,107 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/*
+ * Heat Risk dashboard palette.
+ * The Heat Risk components use these colour names (bg-heat-hot, text-leaf,
+ * bg-panel, ...). They were never defined in the original project, which left
+ * the gauge, charts and hero text black or invisible.
+ */
+@theme inline {
+  --color-heat-hot: var(--heat-hot);
+  --color-heat-hot-strong: var(--heat-hot-strong);
+  --color-heat-warm: var(--heat-warm);
+  --color-heat-mid: var(--heat-mid);
+  --color-heat-soft: var(--heat-soft);
+  --color-heat-overlay: var(--heat-overlay);
+  --color-hero-ink: var(--hero-ink);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-leaf-ink: var(--leaf-ink);
+  --color-panel: var(--panel);
+  --color-risk: var(--risk);
+  --color-risk-soft: var(--risk-soft);
+  --color-risk-ink: var(--risk-ink);
+  --color-sky-accent: var(--sky-accent);
+  --color-sky-ink: var(--sky-ink);
+  --color-violet-accent: var(--violet-accent);
+  --color-violet-ink: var(--violet-ink);
+  --color-tone-leaf: var(--tone-leaf);
+  --color-tone-leaf-border: var(--tone-leaf-border);
+  --color-tone-leaf-cta: var(--tone-leaf-cta);
+  --color-tone-leaf-cta-strong: var(--tone-leaf-cta-strong);
+  --color-tone-sky: var(--tone-sky);
+  --color-tone-sky-border: var(--tone-sky-border);
+  --color-tone-sky-cta: var(--tone-sky-cta);
+  --color-tone-sky-cta-strong: var(--tone-sky-cta-strong);
+  --color-tone-violet: var(--tone-violet);
+  --color-tone-violet-border: var(--tone-violet-border);
+  --color-tone-violet-cta: var(--tone-violet-cta);
+  --color-tone-violet-cta-strong: var(--tone-violet-cta-strong);
+  --shadow-panel: 0 18px 40px -18px oklch(0.2 0.03 250 / 0.35);
+  --font-script: "Segoe Script", "Brush Script MT", cursive;
+}
+
+:root {
+  --heat-hot: oklch(0.646 0.222 41);
+  --heat-hot-strong: oklch(0.553 0.195 38);
+  --heat-warm: oklch(0.769 0.188 70);
+  --heat-mid: oklch(0.75 0.183 55);
+  --heat-soft: oklch(0.97 0.025 60);
+  --heat-overlay: oklch(0.22 0.05 40);
+  --hero-ink: oklch(1 0 0);
+  --leaf: oklch(0.627 0.17 149);
+  --leaf-soft: oklch(0.962 0.044 157);
+  --leaf-ink: oklch(0.393 0.095 152);
+  --panel: oklch(1 0 0);
+  --risk: oklch(0.553 0.195 38);
+  --risk-soft: oklch(0.98 0.016 73);
+  --risk-ink: oklch(0.408 0.123 38);
+  --sky-accent: oklch(0.588 0.158 242);
+  --sky-ink: oklch(0.391 0.09 240);
+  --violet-accent: oklch(0.541 0.247 293);
+  --violet-ink: oklch(0.38 0.189 294);
+  --neutral-slice: oklch(0.869 0.022 252);
+  --gauge-track: oklch(0.968 0.007 248);
+  --chart-grid: oklch(0.929 0.013 256);
+  --tone-leaf: oklch(0.982 0.018 155);
+  --tone-leaf-border: oklch(0.925 0.084 155);
+  --tone-leaf-cta: oklch(0.962 0.044 157);
+  --tone-leaf-cta-strong: oklch(0.925 0.084 155);
+  --tone-sky: oklch(0.977 0.013 236);
+  --tone-sky-border: oklch(0.901 0.058 230);
+  --tone-sky-cta: oklch(0.951 0.026 236);
+  --tone-sky-cta-strong: oklch(0.901 0.058 230);
+  --tone-violet: oklch(0.969 0.016 293);
+  --tone-violet-border: oklch(0.894 0.057 293);
+  --tone-violet-cta: oklch(0.943 0.029 295);
+  --tone-violet-cta-strong: oklch(0.894 0.057 293);
+}
+
+.dark {
+  --heat-soft: oklch(0.3 0.06 50);
+  --leaf-soft: oklch(0.3 0.06 152);
+  --leaf-ink: oklch(0.86 0.1 152);
+  --panel: oklch(0.21 0.02 168);
+  --risk-soft: oklch(0.28 0.05 45);
+  --risk-ink: oklch(0.88 0.08 50);
+  --sky-ink: oklch(0.88 0.06 235);
+  --violet-ink: oklch(0.88 0.08 295);
+  --neutral-slice: oklch(0.5 0.02 250);
+  --gauge-track: oklch(0.3 0.02 250);
+  --chart-grid: oklch(1 0 0 / 10%);
+  --tone-leaf: oklch(0.23 0.03 155);
+  --tone-leaf-border: oklch(0.35 0.06 155);
+  --tone-leaf-cta: oklch(0.3 0.05 155);
+  --tone-leaf-cta-strong: oklch(0.36 0.07 155);
+  --tone-sky: oklch(0.23 0.03 236);
+  --tone-sky-border: oklch(0.36 0.06 236);
+  --tone-sky-cta: oklch(0.3 0.05 236);
+  --tone-sky-cta-strong: oklch(0.36 0.07 236);
+  --tone-violet: oklch(0.23 0.03 293);
+  --tone-violet-border: oklch(0.36 0.06 293);
+  --tone-violet-cta: oklch(0.3 0.05 293);
+  --tone-violet-cta-strong: oklch(0.36 0.07 293);
 }

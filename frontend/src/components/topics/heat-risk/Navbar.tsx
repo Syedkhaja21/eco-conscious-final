@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Leaf, Search, Menu, X, Wind, Sun, Shirt } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { HeaderTools } from "@/components/account/HeaderTools";
 
 const NAV_ITEMS = [
   { label: "Home", icon: null, href: "/" },
@@ -9,6 +10,7 @@ const NAV_ITEMS = [
   { label: "Soil Health", icon: null, href: "/soil-health" },
   { label: "Heat Risk", icon: Sun, href: "/heat-risk" },
   { label: "Air Quality", icon: Wind, href: "/air-quality" },
+  { label: "Challenges", icon: null, href: "/challenges" },
 ];
 
 export function Navbar() {
@@ -57,16 +59,12 @@ export function Navbar() {
           <button
             type="button"
             aria-label="Search"
+            onClick={() => window.dispatchEvent(new CustomEvent("eco:command"))}
             className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
             <Search className="size-5" />
           </button>
-          <span
-            aria-hidden
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-muted-foreground"
-          >
-            B
-          </span>
+          <HeaderTools compact />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}

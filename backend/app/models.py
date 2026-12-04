@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, Float, DateTime, ForeignKey
+from sqlalchemy import Boolean, Column, Date, Integer, String, Text, Float, DateTime, ForeignKey, UniqueConstraint
 from sqlalchemy.sql import func
 from app.database import Base
 
@@ -9,6 +9,16 @@ class User(Base):
     name = Column(String(100), nullable=False)
     email = Column(String(255), unique=True, nullable=False, index=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+    # --- accounts (added in version 3) ---
+    password_hash = Column(String(255), nullable=True)
+    # home location used for pollution alerts
+    home_query = Column(String(120), nullable=True)
+    home_label = Column(String(200), nullable=True)
+    home_lat = Column(Float, nullable=True)
+    home_lon = Column(Float, nullable=True)
+    aqi_threshold = Column(Integer, nullable=True, default=201)
+    heat_alerts = Column(Boolean, nullable=True, default=True)
+    email_alerts = Column(Boolean, nullable=True, default=False)
 
 
 class EnvironmentalIssue(Base):
@@ -91,6 +101,8 @@ class CommunityAction(Base):
     city = Column(String(100), nullable=False)
     text = Column(Text, nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+    # Secret given only to the browser that created the post; needed to delete it.
+    delete_token = Column(String(64), nullable=True)
 
 
 class CommunityLike(Base):
@@ -118,4 +130,48 @@ class CommunityComment(Base):
     )
     name = Column(String(100), nullable=False)
     comment = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+# =========================================================
+# Accounts, eco challenges and alerts (version 3)
+# =========================================================
+
+class UserSession(Base):
+    """Login sessions. Only a SHA-256 hash of the token is stored."""
+    __tablename__ = "user_sessions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    token_hash = Column(String(64), unique=True, nullable=False, index=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+
+
+class ChallengeCompletion(Base):
+    __tablename__ = "challenge_completions"
+    __table_args__ = (UniqueConstraint("user_id", "challenge_id", "period", name="uq_completion_period"),)
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    challenge_id = Column(String(60), nullable=False)
+    # "2026-12-03" for daily, "2026-W49" for weekly, "once" for one-time challenges
+    period = Column(String(20), nullable=False)
+    completed_on = Column(Date, nullable=False)
+    points = Column(Integer, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class UserAlert(Base):
+    __tablename__ = "user_alerts"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    kind = Column(String(30), nullable=False)       # aqi_now | aqi_forecast | heat
+    level = Column(String(20), nullable=False)      # warning | danger
+    title = Column(String(200), nullable=False)
+    message = Column(Text, nullable=False)
+    day = Column(Date, nullable=False)              # one alert per kind per day
+    is_read = Column(Boolean, nullable=False, default=False)
+    emailed = Column(Boolean, nullable=False, default=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

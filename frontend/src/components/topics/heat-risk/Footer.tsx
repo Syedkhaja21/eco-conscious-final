@@ -49,7 +49,7 @@ export function Footer() {
         </div>
       </div>
       <p className="mx-auto max-w-[1440px] px-4 pb-6 text-xs text-muted-foreground md:px-8">
-        Prototype only. All readings, risk levels and comparisons are mock, model-based estimates —
+        Weather is live (Open-Meteo); heat-island values are predictions from our student ML model –
         not official heat warnings. Always follow guidance from local authorities.
       </p>
     </footer>

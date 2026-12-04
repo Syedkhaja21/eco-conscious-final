@@ -6,14 +6,14 @@ const MAX_UHI = 5;
 export function UhiGaugeCard({ uhi }: { uhi: number }) {
   const radius = 88;
   const circumference = Math.PI * radius;
-  const filled = Math.min(uhi / MAX_UHI, 1) * circumference;
+  const filled = Math.min(Math.max(uhi, 0) / MAX_UHI, 1) * circumference;
 
   return (
     <SectionCard
       icon={BarChart3}
       iconClassName="text-heat-warm"
       title="Urban Heat Impact (UHI)"
-      subtitle="Estimated with a prototype model — not measured data"
+      subtitle="Predicted by the Eco Conscious ML model (6,021 cities)"
     >
       <div className="flex flex-col items-center">
         <div className="relative w-full max-w-[240px]">
@@ -46,16 +46,20 @@ export function UhiGaugeCard({ uhi }: { uhi: number }) {
             />
           </svg>
           <div className="absolute inset-x-0 bottom-0 text-center">
-            <p className="text-3xl font-extrabold text-foreground">+{uhi.toFixed(1)} °C</p>
+            <p className="text-3xl font-extrabold text-foreground">
+              {uhi >= 0 ? "+" : ""}
+              {uhi.toFixed(1)} °C
+            </p>
           </div>
         </div>
         <p className="mt-2 text-center text-xs text-muted-foreground">
-          Urban Heat Island Effect (estimated)
+          Urban Heat Island Effect (predicted)
         </p>
 
         <p className="mt-6 rounded-xl bg-heat-soft px-4 py-3 text-center text-sm text-heat-hot-strong">
-          This mock estimate suggests the city is hotter than surrounding rural areas due to
-          urbanization and low vegetation.
+          {uhi >= 0
+            ? `This area is predicted to be about ${uhi.toFixed(1)} °C warmer than its surroundings – mostly because of concrete, traffic and waste heat.`
+            : "This area is predicted to be slightly cooler than its surroundings."}
         </p>
       </div>
     </SectionCard>

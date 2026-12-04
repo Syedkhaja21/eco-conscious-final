@@ -1,0 +1,14 @@
+{
+  "r2_cv": 0.381,
+  "mae_cv": 1.089,
+  "baseline_mae": 1.398,
+  "n_cities": 6021,
+  "feature_importance": {
+    "longitude": 0.281,
+    "lst": 0.2261,
+    "latitude": 0.185,
+    "ndvi": 0.1362,
+    "built_up": 0.0969,
+    "elevation": 0.0749
+  }
+}

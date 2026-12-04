@@ -1,21 +1,21 @@
-// Mock data for the Eco Conscious Heat Risk prototype.
-// All values are illustrative / prototype-only. Nothing here is official or live data.
+// Heat Risk page data: adapter from the live Eco Report + action ideas.
+import { formatHour, type EcoReport } from "@/lib/api";
 
 export type RiskLevel = "Low Risk" | "Moderate Risk" | "High Risk" | "Extreme Risk";
 
 export interface CurrentConditions {
-  temperatureC: number;
-  humidityPct: number;
+  temperatureC: number | null;
+  humidityPct: number | null;
   ndvi: number;
   builtUpPct: number;
   elevationM: number;
-  populationDensity: number;
+  landSurfaceTempC: number | null;
 }
 
 export interface HourlyTemp {
   hour: string;
-  urban: number;
-  rural: number;
+  temp: number | null;
+  feels: number | null;
 }
 
 export interface KeyFactor {
@@ -43,14 +43,6 @@ export interface HeatRiskReport {
   comparison: CityUhi[];
 }
 
-export const LOCATIONS: Record<string, string[]> = {
-  India: ["Delhi", "Mumbai", "Chennai", "Ahmedabad"],
-  "United States": ["Phoenix", "New York", "Houston"],
-  Japan: ["Tokyo", "Osaka"],
-  "United Kingdom": ["London", "Manchester"],
-  Australia: ["Sydney", "Melbourne"],
-};
-
 const IMPACTS_HIGH = [
   "Heat stress and dehydration",
   "Higher risk for elderly, children and outdoor workers",
@@ -65,84 +57,87 @@ const IMPACTS_MODERATE = [
   "Reduced night-time cooling",
 ];
 
-/** Deterministic pseudo-variation so each mock city feels distinct. */
-function seed(text: string) {
-  let n = 0;
-  for (let i = 0; i < text.length; i += 1) n = (n * 31 + text.charCodeAt(i)) % 997;
-  return n / 997;
-}
+const LEVEL_TO_RISK: Record<string, RiskLevel> = {
+  Low: "Low Risk",
+  Moderate: "Moderate Risk",
+  High: "High Risk",
+  "Very high": "Extreme Risk",
+};
 
-export function buildMockReport(country: string, city: string): HeatRiskReport {
-  const s = seed(`${country}-${city}`);
-  const uhi = Number((1.4 + s * 2.8).toFixed(1));
-  const temperature = Number((28 + s * 11).toFixed(1));
-  const builtUp = Math.round(48 + s * 34);
-  const vegetation = Math.round(14 + (1 - s) * 16);
-  const other = Math.max(5, 100 - builtUp - vegetation);
-  const risk: RiskLevel =
-    uhi >= 3.4
-      ? "Extreme Risk"
-      : uhi >= 2.6
-        ? "High Risk"
-        : uhi >= 1.9
-          ? "Moderate Risk"
-          : "Low Risk";
+const FACTOR_COLORS = [
+  "var(--heat-hot)",
+  "var(--leaf)",
+  "var(--heat-warm)",
+  "var(--heat-mid)",
+  "var(--neutral-slice)",
+];
 
-  const hourLabels = [
-    "12 AM",
-    "2 AM",
-    "4 AM",
-    "6 AM",
-    "8 AM",
-    "10 AM",
-    "12 PM",
-    "2 PM",
-    "4 PM",
-    "6 PM",
-    "8 PM",
-    "10 PM",
+/**
+ * Turn a live Eco Report (backend /api/report) into the shape the Heat Risk
+ * cards use. Weather is live (Open-Meteo); the heat island comes from the
+ * Eco Conscious ML model; land data from the nearest dataset city.
+ */
+export function toHeatRiskReport(report: EcoReport): HeatRiskReport | null {
+  if (!report.heat.ok) return null;
+  const heat = report.heat.data;
+  const weather = report.weather.ok ? report.weather.data : null;
+  const f = heat.features;
+  const risk = LEVEL_TO_RISK[heat.level] ?? "Moderate Risk";
+  const feels = weather?.today_feels_max_c ?? weather?.feels_like_c ?? null;
+
+  const importance = Object.entries(heat.model.feature_importance).sort((a, b) => b[1] - a[1]);
+  const top = importance.slice(0, 4);
+  const other = importance.slice(4).reduce((sum, [, v]) => sum + v, 0);
+  const keyFactors: KeyFactor[] = [
+    ...top.map(([key, v], i) => ({
+      label: `${heat.model.feature_labels[key] ?? key} (${Math.round(v * 100)}%)`,
+      value: Math.round(v * 100),
+      colorVar: FACTOR_COLORS[i] ?? "var(--neutral-slice)",
+    })),
+    ...(other > 0
+      ? [
+          {
+            label: `Other (${Math.round(other * 100)}%)`,
+            value: Math.round(other * 100),
+            colorVar: "var(--neutral-slice)",
+          },
+        ]
+      : []),
   ];
 
-  const hourly: HourlyTemp[] = hourLabels.map((hour, i) => {
-    const curve = Math.sin(((i - 1) / 12) * Math.PI * 2 - Math.PI / 2);
-    const urban = Number((temperature - 3 + curve * 5 + 3).toFixed(1));
-    return {
-      hour,
-      urban,
-      rural: Number((urban - uhi - 1.2).toFixed(1)),
-    };
-  });
-
   return {
-    country,
-    city,
+    country: report.location.country ?? "",
+    city: report.location.label,
     conditions: {
-      temperatureC: temperature,
-      humidityPct: Math.round(30 + (1 - s) * 45),
-      ndvi: Number((0.12 + (1 - s) * 0.32).toFixed(2)),
-      builtUpPct: builtUp,
-      elevationM: Math.round(8 + s * 480),
-      populationDensity: Math.round(2800 + s * 14000),
+      temperatureC: weather?.temperature_c ?? null,
+      humidityPct: weather?.humidity_pct ?? null,
+      ndvi: f["ndvi"] ?? 0,
+      builtUpPct: Math.round(f["built_up"] ?? 0),
+      elevationM: Math.round(f["elevation"] ?? 0),
+      landSurfaceTempC: f["lst"] ?? null,
     },
-    uhiDeltaC: uhi,
+    uhiDeltaC: heat.uhi_c,
     riskLevel: risk,
     riskSummary:
-      risk === "Low Risk"
-        ? "Estimated heat stress is limited, though vulnerable groups should still take care."
-        : "Higher temperatures may increase health risks, especially for vulnerable groups.",
-    impacts: uhi >= 2.6 ? IMPACTS_HIGH : IMPACTS_MODERATE,
-    hourly,
-    keyFactors: [
-      { label: `Built-up Area (${builtUp}%)`, value: builtUp, colorVar: "var(--heat-hot)" },
-      { label: `Low Vegetation (${vegetation}%)`, value: vegetation, colorVar: "var(--leaf)" },
-      { label: `Other Factors (${other}%)`, value: other, colorVar: "var(--neutral-slice)" },
-    ],
+      heat.advice + (feels != null ? ` Today it feels like up to ${Math.round(feels)} °C.` : ""),
+    impacts: heat.uhi_c >= 2.5 || (feels ?? 0) >= 39 ? IMPACTS_HIGH : IMPACTS_MODERATE,
+    hourly: (weather?.next_24h ?? []).map((h) => ({
+      hour: formatHour(h.time),
+      temp: h.temp_c,
+      feels: h.feels_c,
+    })),
+    keyFactors,
     comparison: [
-      { city: `${city} (You)`, uhi, tone: "hot" },
-      { city: "New York", uhi: 2.9, tone: "hot" },
-      { city: "Tokyo", uhi: 2.7, tone: "warm" },
-      { city: "London", uhi: 1.9, tone: "mild" },
-      { city: "Sydney", uhi: 1.6, tone: "mild" },
+      { city: "Here (predicted)", uhi: heat.uhi_c, tone: "hot" as const },
+      ...heat.nearby_cities.slice(0, 5).map((c) => ({
+        city: `${c.name} (${Math.round(c.distance_km)} km)`,
+        uhi: c.measured_uhi_c,
+        tone: (c.measured_uhi_c >= 2.5
+          ? "hot"
+          : c.measured_uhi_c >= 1
+            ? "warm"
+            : "mild") as CityUhi["tone"],
+      })),
     ],
   };
 }
