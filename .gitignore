@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Build output
+frontend/.output/
+frontend/.wrangler/
+frontend/node_modules/.nitro/
+dist/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets (copy the .env.example files instead)
+.env
+
+# Local database (backend/eco_conscious.db is created / seeded locally)
+*.db
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.tanstack/
+
+!backend/eco_conscious.db
