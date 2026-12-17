@@ -11,6 +11,14 @@ load_dotenv()
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 DATABASE_URL = os.getenv("DATABASE_URL") or f"sqlite:///{BACKEND_DIR / 'eco_conscious.db'}"
 
+if DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://",
+        "postgresql+psycopg://",
+        1
+    )
+
+
 engine = create_engine(
     DATABASE_URL,
     connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {},
@@ -50,8 +58,8 @@ def ensure_schema():
             "home_lat": "FLOAT",
             "home_lon": "FLOAT",
             "aqi_threshold": "INTEGER DEFAULT 201",
-            "heat_alerts": "BOOLEAN DEFAULT 1",
-            "email_alerts": "BOOLEAN DEFAULT 0",
+            "heat_alerts": "BOOLEAN DEFAULT TRUE",
+            "email_alerts": "BOOLEAN DEFAULT FALSE",
         },
     }
     inspector = inspect(engine)
