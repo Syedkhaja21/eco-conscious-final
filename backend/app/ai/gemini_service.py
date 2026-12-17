@@ -8,9 +8,10 @@ from pydantic import ValidationError
 
 from app.ai.models import EnvironmentalExplanation
 from app.ai.context import EnvironmentalContext
+from pathlib import Path
 
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 # The client is created lazily so the backend can start (and every non-AI
 # endpoint keeps working) even when GEMINI_API_KEY is not configured yet.
@@ -25,7 +26,7 @@ def get_client() -> genai.Client:
             raise RuntimeError(
                 "GEMINI_API_KEY is not set. Add it to backend/.env to enable AI explanations."
             )
-        _client = genai.Client()
+        _client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
     return _client
 
 

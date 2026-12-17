@@ -27,3 +27,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 .tanstack/
+
+# Local environment files
+backend/.env.txt
