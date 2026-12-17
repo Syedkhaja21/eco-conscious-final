@@ -60,7 +60,7 @@ app.include_router(accounts_router)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://earth-aware.vercel.app"],
+    allow_origins=["https://earth-aware.vercel.app", "https://eco-conscious-final.vercel.app"],
     # any port on this computer (Vite dev server, preview, etc.)
     allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?",
     allow_credentials=True,
